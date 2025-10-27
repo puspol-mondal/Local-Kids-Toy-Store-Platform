@@ -1,0 +1,98 @@
+[
+  {
+    "toyId": 1,
+    "toyName": "Lego Classic Bricks",
+    "sellerName": "Toys R Us Local",
+    "sellerEmail": "contact@toysruslocal.com",
+    "price": 49.99,
+    "rating": 4.7,
+    "availableQuantity": 75,
+    "description": "A timeless set of colorful Lego bricks that encourages creativity and problem-solving. Kids can build anything they imagine, from houses to vehicles.",
+    "pictureURL": "https://plus.unsplash.com/premium_photo-1702498664802-c7a1ad1afcac?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170",
+    "subCategory": "Building Blocks"
+  },
+  {
+    "toyId": 2,
+    "toyName": "Barbie Dreamhouse Doll Set",
+    "sellerName": "Happy Toys Center",
+    "sellerEmail": "info@happytoys.com",
+    "price": 79.99,
+    "rating": 4.8,
+    "availableQuantity": 40,
+    "description": "A stylish Barbie Dreamhouse complete with furniture, lights, and sound effects. Perfect for imaginative role-play.",
+    "pictureURL": "https://images.unsplash.com/photo-1532330393533-443990a51d10?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170",
+    "subCategory": "Dolls & Accessories"
+  },
+  {
+    "toyId": 3,
+    "toyName": "Hot Wheels Track Builder Set",
+    "sellerName": "Speedy Kids Toys",
+    "sellerEmail": "sales@speedykids.com",
+    "price": 39.99,
+    "rating": 4.5,
+    "availableQuantity": 60,
+    "description": "High-speed racing track with multiple loops and curves. Kids can race their cars and build new track layouts.",
+    "pictureURL": "https://images.unsplash.com/photo-1696527014285-fd0fe136635a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170",
+    "subCategory": "Vehicles"
+  },
+  {
+    "toyId": 4,
+    "toyName": "Plush Teddy Bear",
+    "sellerName": "Softy World",
+    "sellerEmail": "hello@softyworld.com",
+    "price": 24.99,
+    "rating": 4.6,
+    "availableQuantity": 120,
+    "description": "Super soft and cuddly teddy bear made with safe, hypoallergenic materials. A perfect bedtime companion for kids.",
+    "pictureURL": "https://images.unsplash.com/photo-1705334494891-61cd42dfe036?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170",
+    "subCategory": "Stuffed Animals"
+  },
+  {
+    "toyId": 5,
+    "toyName": "Fisher-Price Musical Piano",
+    "sellerName": "Kids Music Zone",
+    "sellerEmail": "contact@kidsmusiczone.com",
+    "price": 34.99,
+    "rating": 4.4,
+    "availableQuantity": 90,
+    "description": "Colorful mini piano that plays melodies and helps kids learn basic tunes and rhythm recognition.",
+    "pictureURL": "https://images.unsplash.com/photo-1612355524117-22e2ff8c3f6d?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170",
+    "subCategory": "Musical Toys"
+  },
+  {
+    "toyId": 6,
+    "toyName": "Remote Control Monster Truck",
+    "sellerName": "Action Play Store",
+    "sellerEmail": "support@actionplay.com",
+    "price": 59.99,
+    "rating": 4.3,
+    "availableQuantity": 55,
+    "description": "Powerful RC monster truck with off-road tires and shock-absorbing design. Ideal for outdoor fun.",
+    "pictureURL": "https://images.unsplash.com/photo-1696563541384-bf48ecbaac45?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1025",
+    "subCategory": "Remote Control"
+  },
+  {
+    "toyId": 7,
+    "toyName": "Play-Doh Colorful Clay Set",
+    "sellerName": "Creative Minds Toys",
+    "sellerEmail": "info@creativeminds.com",
+    "price": 19.99,
+    "rating": 4.9,
+    "availableQuantity": 100,
+    "description": "A set of colorful Play-Doh cans with tools for shaping and molding. Encourages creativity and motor skills.",
+    "pictureURL": "https://plus.unsplash.com/premium_photo-1684164601714-177fbc9b5184?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170",
+    "subCategory": "Arts & Crafts"
+  },
+  {
+    "toyId": 8,
+    "toyName": "Wooden Puzzle Blocks",
+    "sellerName": "Eco Kids Store",
+    "sellerEmail": "eco@kidsstore.com",
+    "price": 29.99,
+    "rating": 4.6,
+    "availableQuantity": 80,
+    "description": "Eco-friendly wooden puzzle blocks that help kids develop spatial awareness and logical thinking.",
+    "pictureURL": "https://plus.unsplash.com/premium_photo-1701984401447-64207c792a7d?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170",
+    "subCategory": "Educational Toys"
+  }
+]
