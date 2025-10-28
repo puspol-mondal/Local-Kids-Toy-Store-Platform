@@ -1,14 +1,40 @@
-import React, { use } from "react";
+import React, { use, useRef, useState } from "react";
 import { AuthContext } from "../provider/AuthProvider";
+import { useLocation, useNavigate } from "react-router";
 
 const Login = () => {
-  const { signIn } = use(AuthContext);
+  const { signIn, forgetPassword } = use(AuthContext);
+  const emailRef = useRef();
+
+  const location = useLocation();
+  const navigate = useNavigate();
   const handelSubmit = (e) => {
     e.preventDefault();
     const form = e.target;
     const email = form.email.value;
+
     const password = form.password.value;
-    signIn(email, password).then((res) => console.log(res));
+    signIn(email, password).then((res) => {
+      navigate(`${location.state ? location.state : "/"}`);
+      474;
+    });
+  };
+  //forgetP Password
+  const handelForgetPassword = () => {
+    forgetPassword(emailRef.current.value)
+      .then(() => {
+        // Password reset email sent!
+        console.log("Password reset email sent!");
+
+        // ..
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        console.log(errorMessage);
+
+        // ..
+      });
   };
   return (
     <>
@@ -22,6 +48,7 @@ const Login = () => {
             className="input"
             placeholder="Email"
             name="email"
+            ref={emailRef}
           />
 
           <label className="label">Password</label>
@@ -31,6 +58,12 @@ const Login = () => {
             placeholder="Password"
             name="password"
           />
+          <p
+            onClick={handelForgetPassword}
+            className="text-primary cursor-alias"
+          >
+            Forget Pasword?
+          </p>
 
           <button className="btn btn-neutral mt-4">Login</button>
         </fieldset>

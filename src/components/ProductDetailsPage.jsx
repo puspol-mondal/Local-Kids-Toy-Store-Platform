@@ -1,29 +1,28 @@
-import { Link, useLoaderData, useParams } from "react-router";
+import { useEffect, useState } from "react";
+import { Link, useLoaderData, useParams, useSearchParams } from "react-router";
 
 const ProductDetailsPage = () => {
   const data = useLoaderData();
   const { userID } = useParams();
-  const singleData = data.find((d) => d.toyId == userID);
+  // const singleData = data.find((d) => d.toyId == userID);
+  // console.log(singleData);
+  const [sigleProduct, setSigleProduct] = useState({});
+  useEffect(() => {
+    const singleData = data.find((single) => single.toyId == userID);
+    console.log(singleData);
+    setSigleProduct(singleData);
+  }, [data, userID]);
 
-  const { pictureURL, price, rating, toyName, description } = singleData;
   const product = {
-    name: toyName,
-    price: price,
-    rating: rating,
-    reviewCount: 24,
-    description: description,
-    features: [
-      "Made from 100% food-grade, non-toxic plastic.",
-      "Leak-proof seal with easy-to-open latches.",
-      "Microwave and dishwasher safe.",
-      "Includes removable divider for meal separation.",
-    ],
+    name: sigleProduct?.toyName,
+    price: sigleProduct?.price,
+    rating: sigleProduct?.price,
+    description: sigleProduct?.description,
   };
 
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        {/* Breadcrumbs or Back Link */}
         <div className="mb-6 text-sm breadcrumbs">
           <ul>
             <li>
@@ -34,64 +33,31 @@ const ProductDetailsPage = () => {
           </ul>
         </div>
 
-        {/* Product Layout: Image and Details */}
         <div className="flex flex-wrap -mx-4">
-          {/* Left Column: Image Gallery (using our mock image) */}
           <div className="w-full lg:w-1/2 px-4 mb-8 lg:mb-0">
-            <img src={pictureURL} alt="" />
+            {" "}
+            <img src={sigleProduct?.pictureURL} alt="" />
           </div>
 
-          {/* Right Column: Product Info & Actions */}
           <div className="w-full lg:w-1/2 px-4">
             <h1 className="text-4xl font-extrabold text-gray-900 mb-2">
               {product.name}
             </h1>
 
-            {/* Rating and Reviews */}
             <div className="flex items-center mb-6">
-              <div className="rating rating-sm mr-2">
-                {[...Array(5)].map((_, i) => (
-                  <input
-                    key={i}
-                    type="radio"
-                    name="rating-1"
-                    className="mask mask-star-2 bg-yellow-400"
-                    disabled
-                    checked={i + 1 === Math.floor(product.rating)}
-                  />
-                ))}
-              </div>
+              <div className="rating rating-sm mr-2"></div>
               <span className="text-gray-600 font-semibold">
                 {product.rating}
               </span>
               <span className="text-gray-400 ml-2">
                 ({product.reviewCount} Reviews)
               </span>
-
-              {/* Sale/Feature Badge using daisyUI */}
-              <span className="badge badge-lg badge-success ml-4 text-white">
-                NEW ARRIVAL
-              </span>
             </div>
 
-            {/* Price */}
             <p className="text-5xl font-bold text-primary mb-8">
-              ${product.price.toFixed(2)}
+              ${product.price}
             </p>
 
-            {/* Product Options (Placeholder) */}
-            <div className="mb-8">
-              <h3 className="text-lg font-semibold text-gray-800 mb-3">
-                Color:
-              </h3>
-              <div className="flex space-x-3">
-                <button className="w-8 h-8 rounded-full bg-blue-500 ring-2 ring-offset-2 ring-blue-500 transition-shadow"></button>
-                <button className="w-8 h-8 rounded-full bg-pink-500 hover:ring-2 hover:ring-offset-2 hover:ring-pink-500 transition-shadow"></button>
-                <button className="w-8 h-8 rounded-full bg-green-500 hover:ring-2 hover:ring-offset-2 hover:ring-green-500 transition-shadow"></button>
-              </div>
-            </div>
-
-            {/* Action Buttons (Add to Cart / Buy Now) */}
             <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-10">
               <button className="btn btn-primary btn-lg flex-1">
                 <svg
@@ -127,67 +93,6 @@ const ProductDetailsPage = () => {
                 </svg>
                 Save to Wishlist
               </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Product Tabs: Description, Features, Reviews */}
-        <div className="mt-12">
-          {/* daisyUI Tabs Component */}
-          <div role="tablist" className="tabs tabs-lifted">
-            <input
-              type="radio"
-              name="product_tabs"
-              role="tab"
-              className="tab"
-              aria-label="Description"
-              defaultChecked
-            />
-            <div
-              role="tabpanel"
-              className="tab-content bg-white border-base-300 rounded-box p-6"
-            >
-              <h2 className="text-2xl font-semibold mb-3">
-                About the Lunch Box
-              </h2>
-              <p className="text-gray-700">{product.description}</p>
-            </div>
-
-            <input
-              type="radio"
-              name="product_tabs"
-              role="tab"
-              className="tab"
-              aria-label="Features"
-            />
-            <div
-              role="tabpanel"
-              className="tab-content bg-white border-base-300 rounded-box p-6"
-            >
-              <h2 className="text-2xl font-semibold mb-3">Key Features</h2>
-              <ul className="list-disc list-inside space-y-2 text-gray-700">
-                {product.features.map((feature, index) => (
-                  <li key={index}>{feature}</li>
-                ))}
-              </ul>
-            </div>
-
-            <input
-              type="radio"
-              name="product_tabs"
-              role="tab"
-              className="tab"
-              aria-label={`Reviews (${product.reviewCount})`}
-            />
-            <div
-              role="tabpanel"
-              className="tab-content bg-white border-base-300 rounded-box p-6"
-            >
-              <h2 className="text-2xl font-semibold mb-3">Customer Reviews</h2>
-              <p className="text-gray-700">
-                No reviews yet. Be the first to review this product!
-              </p>
-              {/* Review section would go here, maybe a separate ReviewList component */}
             </div>
           </div>
         </div>
